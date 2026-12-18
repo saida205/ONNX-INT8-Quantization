@@ -1,0 +1,6 @@
+onnx
+onnxruntime
+numpy
+pytest
+python-dotenv
+langchain-openai

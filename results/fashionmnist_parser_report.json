@@ -1,0 +1,300 @@
+{
+  "model_path": "C:\\Users\\Саида\\PycharmProjects\\LLM_1\\models\\fashionmnist.onnx",
+  "graph_name": "main_graph",
+  "total_nodes": 18,
+  "total_initializers": 14,
+  "nodes": [
+    {
+      "name": "/features/features.0/Conv",
+      "operation": "Conv",
+      "inputs": [
+        "images",
+        "onnx::Conv_70",
+        "onnx::Conv_71"
+      ],
+      "outputs": [
+        "/features/features.0/Conv_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.2/Relu",
+      "operation": "Relu",
+      "inputs": [
+        "/features/features.0/Conv_output_0"
+      ],
+      "outputs": [
+        "/features/features.2/Relu_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.3/Conv",
+      "operation": "Conv",
+      "inputs": [
+        "/features/features.2/Relu_output_0",
+        "onnx::Conv_73",
+        "onnx::Conv_74"
+      ],
+      "outputs": [
+        "/features/features.3/Conv_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.5/Relu",
+      "operation": "Relu",
+      "inputs": [
+        "/features/features.3/Conv_output_0"
+      ],
+      "outputs": [
+        "/features/features.5/Relu_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.6/MaxPool",
+      "operation": "MaxPool",
+      "inputs": [
+        "/features/features.5/Relu_output_0"
+      ],
+      "outputs": [
+        "/features/features.6/MaxPool_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.7/Conv",
+      "operation": "Conv",
+      "inputs": [
+        "/features/features.6/MaxPool_output_0",
+        "onnx::Conv_76",
+        "onnx::Conv_77"
+      ],
+      "outputs": [
+        "/features/features.7/Conv_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.9/Relu",
+      "operation": "Relu",
+      "inputs": [
+        "/features/features.7/Conv_output_0"
+      ],
+      "outputs": [
+        "/features/features.9/Relu_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.10/Conv",
+      "operation": "Conv",
+      "inputs": [
+        "/features/features.9/Relu_output_0",
+        "onnx::Conv_79",
+        "onnx::Conv_80"
+      ],
+      "outputs": [
+        "/features/features.10/Conv_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.12/Relu",
+      "operation": "Relu",
+      "inputs": [
+        "/features/features.10/Conv_output_0"
+      ],
+      "outputs": [
+        "/features/features.12/Relu_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.13/MaxPool",
+      "operation": "MaxPool",
+      "inputs": [
+        "/features/features.12/Relu_output_0"
+      ],
+      "outputs": [
+        "/features/features.13/MaxPool_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.14/Conv",
+      "operation": "Conv",
+      "inputs": [
+        "/features/features.13/MaxPool_output_0",
+        "onnx::Conv_82",
+        "onnx::Conv_83"
+      ],
+      "outputs": [
+        "/features/features.14/Conv_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.16/Relu",
+      "operation": "Relu",
+      "inputs": [
+        "/features/features.14/Conv_output_0"
+      ],
+      "outputs": [
+        "/features/features.16/Relu_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.17/Conv",
+      "operation": "Conv",
+      "inputs": [
+        "/features/features.16/Relu_output_0",
+        "onnx::Conv_85",
+        "onnx::Conv_86"
+      ],
+      "outputs": [
+        "/features/features.17/Conv_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.19/Relu",
+      "operation": "Relu",
+      "inputs": [
+        "/features/features.17/Conv_output_0"
+      ],
+      "outputs": [
+        "/features/features.19/Relu_output_0"
+      ]
+    },
+    {
+      "name": "/features/features.20/MaxPool",
+      "operation": "MaxPool",
+      "inputs": [
+        "/features/features.19/Relu_output_0"
+      ],
+      "outputs": [
+        "/features/features.20/MaxPool_output_0"
+      ]
+    },
+    {
+      "name": "/pool/GlobalAveragePool",
+      "operation": "GlobalAveragePool",
+      "inputs": [
+        "/features/features.20/MaxPool_output_0"
+      ],
+      "outputs": [
+        "/pool/GlobalAveragePool_output_0"
+      ]
+    },
+    {
+      "name": "/classifier/classifier.0/Flatten",
+      "operation": "Flatten",
+      "inputs": [
+        "/pool/GlobalAveragePool_output_0"
+      ],
+      "outputs": [
+        "/classifier/classifier.0/Flatten_output_0"
+      ]
+    },
+    {
+      "name": "/classifier/classifier.2/Gemm",
+      "operation": "Gemm",
+      "inputs": [
+        "/classifier/classifier.0/Flatten_output_0",
+        "classifier.2.weight",
+        "classifier.2.bias"
+      ],
+      "outputs": [
+        "logits"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "node_name": "/features/features.0/Conv",
+      "operation": "Conv",
+      "weight_name": "onnx::Conv_70",
+      "shape": [
+        64,
+        1,
+        3,
+        3
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 64
+    },
+    {
+      "node_name": "/features/features.3/Conv",
+      "operation": "Conv",
+      "weight_name": "onnx::Conv_73",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 64
+    },
+    {
+      "node_name": "/features/features.7/Conv",
+      "operation": "Conv",
+      "weight_name": "onnx::Conv_76",
+      "shape": [
+        128,
+        64,
+        3,
+        3
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 128
+    },
+    {
+      "node_name": "/features/features.10/Conv",
+      "operation": "Conv",
+      "weight_name": "onnx::Conv_79",
+      "shape": [
+        128,
+        128,
+        3,
+        3
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 128
+    },
+    {
+      "node_name": "/features/features.14/Conv",
+      "operation": "Conv",
+      "weight_name": "onnx::Conv_82",
+      "shape": [
+        256,
+        128,
+        3,
+        3
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 256
+    },
+    {
+      "node_name": "/features/features.17/Conv",
+      "operation": "Conv",
+      "weight_name": "onnx::Conv_85",
+      "shape": [
+        256,
+        256,
+        3,
+        3
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 256
+    },
+    {
+      "node_name": "/classifier/classifier.2/Gemm",
+      "operation": "Gemm",
+      "weight_name": "classifier.2.weight",
+      "shape": [
+        10,
+        256
+      ],
+      "dtype": "FLOAT",
+      "quantization_axis": 0,
+      "channels": 10
+    }
+  ]
+}

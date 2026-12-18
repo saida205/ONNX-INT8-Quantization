@@ -1,0 +1,16 @@
+{
+  "original_model": "C:\\Users\\Саида\\PycharmProjects\\LLM_1\\models\\fashionmnist.onnx",
+  "quantized_model": "C:\\Users\\Саида\\PycharmProjects\\LLM_1\\models\\fashionmnist_int8.onnx",
+  "onnx_checker": "OK",
+  "onnxruntime": "OK",
+  "test_samples": 50,
+  "original_size_bytes": 4590949,
+  "quantized_size_bytes": 1161167,
+  "size_reduction_percent": 74.7075,
+  "output_metrics": {
+    "mae": 0.014770557824522256,
+    "rmse": 0.01832427486468619,
+    "max_absolute_error": 0.059624284505844116
+  },
+  "argmax_agreement_percent": 98.0
+}
